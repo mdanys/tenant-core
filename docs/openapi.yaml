@@ -1,0 +1,134 @@
+openapi: 3.0.3
+info:
+  title: TenantCore SaaS API
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080/api/v1
+paths:
+  /auth/register:
+    post:
+      summary: Register organization owner
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [organization_name, full_name, email, password]
+              properties:
+                organization_name: { type: string }
+                organization_slug: { type: string }
+                full_name: { type: string }
+                email: { type: string, format: email }
+                password: { type: string, format: password }
+      responses:
+        "201":
+          description: Created
+  /auth/login:
+    post:
+      summary: Login to a tenant
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password, organization_slug]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string, format: password }
+                organization_slug: { type: string }
+      responses:
+        "200":
+          description: Authenticated
+  /organizations/current:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: Get current organization
+      responses:
+        "200":
+          description: Current organization
+    patch:
+      security: [{ bearerAuth: [] }]
+      summary: Update current organization
+      responses:
+        "200":
+          description: Organization updated
+  /users:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: List users in current organization
+      responses:
+        "200":
+          description: User list
+  /invitations:
+    post:
+      security: [{ bearerAuth: [] }]
+      summary: Create invitation
+      responses:
+        "201":
+          description: Invitation created
+  /invitations/accept:
+    post:
+      summary: Accept invitation
+      responses:
+        "204":
+          description: Accepted
+  /billing/subscription:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: Get current subscription
+      responses:
+        "200":
+          description: Subscription
+    put:
+      security: [{ bearerAuth: [] }]
+      summary: Update current subscription
+      responses:
+        "200":
+          description: Updated subscription
+  /feature-flags:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: List feature flags
+      responses:
+        "200":
+          description: Feature flags
+  /feature-flags/{key}:
+    put:
+      security: [{ bearerAuth: [] }]
+      summary: Upsert feature flag
+      parameters:
+        - in: path
+          name: key
+          required: true
+          schema: { type: string }
+      responses:
+        "204":
+          description: Flag updated
+  /audit-logs:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: List audit logs
+      responses:
+        "200":
+          description: Audit log list
+  /webhooks:
+    get:
+      security: [{ bearerAuth: [] }]
+      summary: List webhooks
+      responses:
+        "200":
+          description: Webhook list
+    post:
+      security: [{ bearerAuth: [] }]
+      summary: Create webhook
+      responses:
+        "201":
+          description: Webhook created
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
