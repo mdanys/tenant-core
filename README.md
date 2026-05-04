@@ -1,5 +1,8 @@
 # TenantCore
 
+[![CI](https://github.com/mdanys/tenant-core/actions/workflows/ci.yml/badge.svg)](https://github.com/mdanys/tenant-core/actions/workflows/ci.yml)
+![Go Version](https://img.shields.io/badge/Go-1.24.2-00ADD8?logo=go)
+
 TenantCore is a production-oriented B2B SaaS backend scaffold built with Go, Fiber, MySQL, and Redis/Valkey. It models a multi-tenant system with clean architecture, JWT auth, refresh tokens, RBAC, audit logs, per-tenant rate limiting, feature flags, subscription abstraction, invitations, and a background worker for email jobs.
 
 ## Architecture
